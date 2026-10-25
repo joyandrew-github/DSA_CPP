@@ -97,6 +97,11 @@ DSA/
 │       ├── Ecommerce.cpp         # Full SOLID implementation
 │       └── Ecommerce.exe
 │
+├── Food_delivery_System/         # Food ordering domain model
+│   ├── include/model/            # Customer, menu, order, and restaurant headers
+│   ├── src/                      # Domain-model implementations
+│   └── tests/                    # Test sources
+│
 └── grad-joi-delivery-cpp/        # External project (ignored by git)
 ```
 
@@ -234,6 +239,37 @@ Behavioral Patterns (Communication)
 - **E-commerce System** → [Task/Ecommerce.cpp](Solid_Principles/Task/Ecommerce.cpp)
   - Demonstrates all 5 SOLID principles in a real-world scenario
   - Includes compiled executable: `Ecommerce.exe`
+
+---
+
+## 🍔 Food Delivery Domain Model
+
+The [Food_delivery_System](Food_delivery_System/) directory contains a C++ domain model for a food-ordering workflow:
+
+- `Customer` stores customer contact details.
+- `MenuItem` stores item identity, price in paise, and availability.
+- `OrderItem` validates positive quantities and calculates line-item subtotals.
+- `Order` prevents duplicate menu items, supports adding/removing items, updating quantities, and calculates the total in paise.
+- `OrderStatus` models the lifecycle `PENDING → CONFIRMED → PREPARING → OUT_FOR_DELIVERY → DELIVERED`; cancellation is allowed before delivery.
+- `Restaurant` groups menu items and order-related behavior.
+
+The order implementation rejects invalid IDs, quantities, duplicate items, missing items, and invalid status transitions with `std::invalid_argument`.
+
+### Compile the domain model
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic \
+  -IFood_delivery_System/include \
+  Food_delivery_System/src/Customer.cpp \
+  Food_delivery_System/src/MenuItem.cpp \
+  Food_delivery_System/src/OrderItem.cpp \
+  Food_delivery_System/src/Order.cpp \
+  Food_delivery_System/src/Restaurant.cpp \
+  -c
+```
+
+The repository also includes a small static-member example at
+[`OOPS/Static/static.cpp`](OOPS/Static/static.cpp), where every `Order` instance increments the shared `Order::totalOrders` counter.
 
 ---
 
@@ -405,6 +441,7 @@ This repository is for educational purposes. Feel free to use, modify, and learn
 - [DSA Problems](#-data-structures--algorithms)
 - [OOP Concepts](#-oop-concepts-c)
 - [SOLID Principles](#-solid-principles)
+- [Food Delivery Domain Model](#-food-delivery-domain-model)
 - [Getting Started](#-getting-started)
 
 ---

@@ -34,6 +34,7 @@ public:
     // Setters
     void addItem(const OrderItem &orderItem);
     bool removeItem(int itemId);
+    void updateItemQuantity(int itemId, int newQuantity);
 
     //total cost of the order in paise
     std::int64_t getTotalCostInPaise() const;
